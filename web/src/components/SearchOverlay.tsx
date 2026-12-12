@@ -117,7 +117,7 @@ export default function SearchOverlay() {
 				role="dialog"
 				aria-modal="true"
 				aria-label="Search"
-				class="fixed inset-0 z-[60] flex items-start justify-center pt-20"
+				class="fixed inset-0 z-[60] flex items-start justify-center pt-4 sm:pt-20"
 			>
 				{/* Invisible backdrop — catches outside-clicks to dismiss */}
 				<button
@@ -184,7 +184,7 @@ export default function SearchOverlay() {
 								</For>
 							</Show>
 						</div>
-						<div class="px-3 py-1.5 border-t border-white/10 flex gap-3 text-xs text-foreground/40">
+						<div class="hidden md:flex px-3 py-1.5 border-t border-white/10 gap-3 text-xs text-foreground/40">
 							<span>↑↓ navigate</span>
 							<span>↵ jump to result</span>
 							<span>Esc close</span>
@@ -193,7 +193,7 @@ export default function SearchOverlay() {
 
 					{/* Web search hint */}
 					<Show when={nav.searchMode() === 'web'}>
-						<div class="px-3 py-1.5 border-t border-white/10 flex gap-3 text-xs text-foreground/40">
+						<div class="hidden md:flex px-3 py-1.5 border-t border-white/10 gap-3 text-xs text-foreground/40">
 							<span>↵ search with DuckDuckGo</span>
 							<span>Esc close</span>
 						</div>

@@ -76,11 +76,11 @@ export default function AddWidgetModal(props: AddWidgetModalProps) {
 	return (
 		<Show when={props.isOpen}>
 			<div
-				class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
+				class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"
 				onClick={handleBackdropClick}
 			>
 				<div
-					class="bg-gradient-to-br from-card to-card/80 backdrop-blur-lg border-2 border-slate-700/20 rounded-2xl shadow-2xl w-full max-w-md p-6"
+					class="bg-gradient-to-br from-card to-card/80 backdrop-blur-lg border-2 border-slate-700/20 rounded-2xl shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-4 sm:p-6"
 					onClick={(e) => e.stopPropagation()}
 				>
 					<div class="flex justify-between items-center mb-6">

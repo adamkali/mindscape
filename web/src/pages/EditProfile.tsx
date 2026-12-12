@@ -5,7 +5,6 @@ import {
 	type UpdateCredentialsRequest,
 	UsersApi,
 } from '@/api';
-import { getAuthenticatedApiConfig } from '@/utils/apiConfig';
 import {
 	Button,
 	Card,
@@ -20,6 +19,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { ViewProvider } from '@/contexts/ViewContext';
 import { useBackground, useBackgroundStyle } from '@/hooks/useBackground';
 import { EmptyGuid } from '@/utils';
+import { getAuthenticatedApiConfig } from '@/utils/apiConfig';
 
 // Header relies on useView, so the page must provide a ViewProvider
 // (same pattern as ApiKeys/Home)
@@ -248,12 +248,9 @@ const EditProfileInner = () => {
 	}
 
 	return (
-		<div
-			class="h-screen overflow-hidden bg-background"
-			style={backgroundStyle()}
-		>
+		<div class="h-dvh overflow-hidden bg-background" style={backgroundStyle()}>
 			<Header />
-			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100vh-4rem)] pb-4">
+			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100dvh-4rem)] px-2 md:px-0 pb-4">
 				<Card variant="glass">
 					<CardHeader
 						title="Edit Profile"

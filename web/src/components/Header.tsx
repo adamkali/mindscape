@@ -95,11 +95,15 @@ export const Header: Component = () => {
 			<div class="flex items-center justify-between p-1">
 				{/* Logo */}
 				<a href="/">
-					<img width={175} src={'banner.svg'} alt="Mindscape" />
+					<img
+						src={'banner.svg'}
+						alt="Mindscape"
+						class="w-28 md:w-[175px] h-auto"
+					/>
 				</a>
 
 				{/* Homepage layout switcher — mouse equivalent of nav-mode t / r */}
-				<div class="flex items-center rounded-lg border border-glass-border bg-glass-bg/30 backdrop-blur-md overflow-hidden">
+				<div class="hidden md:flex items-center rounded-lg border border-glass-border bg-glass-bg/30 backdrop-blur-md overflow-hidden">
 					<button
 						type="button"
 						onClick={() => view.setHomepageMode('normal')}
@@ -131,7 +135,7 @@ export const Header: Component = () => {
 				{/* View Switcher — only meaningful when Tasks/Agenda is enabled,
 				    and only applies inside the Normal layout */}
 				<Show when={FEATURES.tasks && view.homepageMode() === 'normal'}>
-					<div class="flex items-center rounded-lg border border-glass-border bg-glass-bg/30 backdrop-blur-md overflow-hidden">
+					<div class="hidden md:flex items-center rounded-lg border border-glass-border bg-glass-bg/30 backdrop-blur-md overflow-hidden">
 						<button
 							type="button"
 							onClick={() => view.setActiveView('widgets')}
@@ -161,17 +165,17 @@ export const Header: Component = () => {
 					</div>
 				</Show>
 
-				<div class="flex items-center space-x-4">
+				<div class="flex items-center space-x-2 md:space-x-4">
 					{/* Profile section with dropdown */}
 					<div class="relative profile-dropdown">
 						<button
 							type="button"
-							class="flex items-center space-x-3 cursor-pointer"
+							class="flex items-center space-x-3 cursor-pointer min-h-11 min-w-11 justify-center"
 							onClick={toggleDropdown}
 							aria-haspopup="true"
 							aria-expanded={isDropdownOpen()}
 						>
-							<div class="w-8 h-8 rounded-full overflow-hidden bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 dark:bg-slate-900/40 dark:border-slate-700/50 dark:shadow-black/30">
+							<div class="w-9 h-9 md:w-8 md:h-8 rounded-full overflow-hidden bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 dark:bg-slate-900/40 dark:border-slate-700/50 dark:shadow-black/30">
 								{isLoadingPicture() ? (
 									<div class="text-xs text-foreground/60">...</div>
 								) : profilePicture() ? (
@@ -186,9 +190,11 @@ export const Header: Component = () => {
 									</div>
 								)}
 							</div>
-							<span class="text-sm text-foreground">{user?.username}</span>
+							<span class="hidden sm:inline text-sm text-foreground">
+								{user?.username}
+							</span>
 							<div
-								class={`text-foreground text-xs transition-transform duration-200 ${isDropdownOpen() ? 'rotate-180' : ''}`}
+								class={`hidden sm:block text-foreground text-xs transition-transform duration-200 ${isDropdownOpen() ? 'rotate-180' : ''}`}
 							>
 								▼
 							</div>
@@ -200,7 +206,7 @@ export const Header: Component = () => {
 								<div class="py-2">
 									<A
 										href="/edit-profile"
-										class="flex items-center px-4 py-2 text-sm text-foreground transition-all duration-200"
+										class="flex items-center px-4 py-3 md:py-2 text-sm text-foreground transition-all duration-200"
 										onClick={closeDropdown}
 									>
 										<div class="w-4 h-4 mr-3 text-center">👤</div>
@@ -208,7 +214,7 @@ export const Header: Component = () => {
 									</A>
 									<A
 										href="/households"
-										class="flex items-center px-4 py-2 text-sm text-foreground transition-all duration-200"
+										class="flex items-center px-4 py-3 md:py-2 text-sm text-foreground transition-all duration-200"
 										onClick={closeDropdown}
 									>
 										<div class="w-4 h-4 mr-3 text-center">🏠</div>
@@ -217,7 +223,7 @@ export const Header: Component = () => {
 									<Show when={FEATURES.apiKeys}>
 										<A
 											href="/api-keys"
-											class="flex items-center px-4 py-2 text-sm text-foreground transition-all duration-200"
+											class="flex items-center px-4 py-3 md:py-2 text-sm text-foreground transition-all duration-200"
 											onClick={closeDropdown}
 										>
 											<div class="w-4 h-4 mr-3 text-center">🔑</div>
@@ -230,7 +236,7 @@ export const Header: Component = () => {
 											toggleDarkMode();
 											closeDropdown();
 										}}
-										class="flex items-center w-full px-4 py-2 text-sm text-foreground transition-all duration-200 text-left"
+										class="flex items-center w-full px-4 py-3 md:py-2 text-sm text-foreground transition-all duration-200 text-left"
 									>
 										<div class="w-4 h-4 mr-3 text-center">
 											{darkMode() ? '☀️' : '🌙'}
@@ -243,7 +249,7 @@ export const Header: Component = () => {
 											handleLogout();
 											closeDropdown();
 										}}
-										class="flex items-center w-full px-4 py-2 text-sm text-foreground transition-all duration-200 text-left"
+										class="flex items-center w-full px-4 py-3 md:py-2 text-sm text-foreground transition-all duration-200 text-left"
 									>
 										<div class="w-4 h-4 mr-3 text-center">🚪</div>
 										Logout

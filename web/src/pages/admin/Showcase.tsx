@@ -27,9 +27,9 @@ export default function Showcase() {
 	};
 
 	return (
-		<div class="h-screen overflow-hidden bg-background">
+		<div class="h-dvh overflow-hidden bg-background">
 			<Header />
-			<div class="overflow-y-auto max-h-[calc(100vh-4rem)] space-y-4 pb-4">
+			<div class="overflow-y-auto max-h-[calc(100dvh-4rem)] px-2 md:px-0 space-y-4 pb-4">
 				<Card class="flex flex-col mx-auto w-1/2 ">
 					<CardHeader>
 						<div class="text-lg text-foreground">Mindscape UI Buttons</div>

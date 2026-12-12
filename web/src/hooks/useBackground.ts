@@ -11,7 +11,7 @@ export const useBackgroundStyle = () => {
 		'background-size': 'cover',
 		'background-position': 'center center',
 		'background-repeat': 'no-repeat',
-		'background-attachment': 'fixed',
+		'background-attachment': 'scroll',
 	}));
 };
 
@@ -20,7 +20,7 @@ export const useBackgroundClass = () => {
 
 	return createMemo(() =>
 		currentBackground()
-			? 'min-h-screen bg-background'
-			: 'min-h-screen bg-background bg-gray-900',
+			? 'min-h-dvh bg-background'
+			: 'min-h-dvh bg-background bg-gray-900',
 	);
 };

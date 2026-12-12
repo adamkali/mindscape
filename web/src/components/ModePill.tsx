@@ -19,7 +19,7 @@ export default function ModePill() {
 	return (
 		<Show when={nav.mode() !== 'mouse'}>
 			<div
-				class="fixed bottom-4 right-4 z-50 px-3 py-1 rounded-full text-xs font-mono font-semibold
+				class="hidden md:block fixed bottom-4 right-4 z-50 px-3 py-1 rounded-full text-xs font-mono font-semibold
 					bg-background/80 backdrop-blur-sm border border-white/20
 					text-foreground shadow-lg shadow-black/30 select-none pointer-events-none"
 			>

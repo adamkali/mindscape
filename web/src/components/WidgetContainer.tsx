@@ -20,7 +20,7 @@ export default function WidgetContainer(_props: WidgetContainerProps) {
 
 	return (
 		<div
-			class="bg-background backdrop-blur-lg border border-white/20 w-full flex flex-col flex-1 m-2 mr-2 rounded-lg backdrop-blur-sm p-4 dark:border-slate-700/50 dark:shadow-black/30"
+			class="bg-background backdrop-blur-lg border border-white/20 w-full flex flex-col flex-1 m-2 mr-2 rounded-lg backdrop-blur-sm p-3 md:p-4 dark:border-slate-700/50 dark:shadow-black/30"
 			id="widget-container"
 		>
 			<div class="mb-4 text-foreground flex justify-between items-center gap-4">
@@ -53,7 +53,7 @@ export default function WidgetContainer(_props: WidgetContainerProps) {
 							d="M12 4v16m8-8H4"
 						/>
 					</svg>
-					Add Widget
+					<span class="hidden sm:inline">Add Widget</span>
 				</Button>
 			</div>
 

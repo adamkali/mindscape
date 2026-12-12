@@ -3,12 +3,13 @@ import { type ComponentProps, createMemo } from 'solid-js';
 import type { RepositoryBookmark } from '@/api';
 import { useDraggableNode } from '@/hooks/useDragNode';
 import { Button, Card } from './atoms';
-import { DeleteIcon, EditIcon } from './icons';
+import { DeleteIcon, EditIcon, MoveIcon } from './icons';
 
 interface BookmarkCardProps extends ComponentProps<'div'> {
 	bookmark: RepositoryBookmark;
 	onDelete?: (bookmarkId: string, parentFolderId: string) => void;
 	onEdit?: (bookmark: RepositoryBookmark) => void;
+	onMove?: (bookmarkId: string) => void;
 }
 
 const faviconeUrl = 'https://favicone.com/';
@@ -33,7 +34,7 @@ export default function BookmarkCard(props: BookmarkCardProps) {
 	return (
 		<Card
 			variant="glass"
-			class={`w-64 hover:scale-105 active:scale-95 cursor-pointer ${isDragging() ? 'opacity-50' : ''}`}
+			class={`md:w-64 hover:scale-105 active:scale-95 cursor-pointer ${isDragging() ? 'opacity-50' : ''}`}
 			{...draggableProps}
 			onClick={(e) => e.stopPropagation()}
 		>
@@ -59,9 +60,30 @@ export default function BookmarkCard(props: BookmarkCardProps) {
 					</span>
 				</A>
 
+				{props.onMove && (
+					<Button
+						variant="secondary"
+						icon
+						class="p-1 ml-2 text-xs flex-shrink-0 hidden max-md:inline-flex pointer-coarse:inline-flex"
+						aria-label="Move bookmark"
+						title="Move bookmark"
+						onClick={(e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							if (props.onMove && props.bookmark.id) {
+								props.onMove(props.bookmark.id);
+							}
+						}}
+					>
+						<MoveIcon />
+					</Button>
+				)}
+
 				{props.onEdit && (
 					<Button
 						variant="secondary"
+						icon
+						aria-label="Edit bookmark"
 						class="p-1 ml-2 text-xs flex-shrink-0"
 						onClick={(e) => {
 							e.preventDefault();
@@ -76,6 +98,8 @@ export default function BookmarkCard(props: BookmarkCardProps) {
 				{props.onDelete && (
 					<Button
 						variant="danger"
+						icon
+						aria-label="Delete bookmark"
 						class="p-1 ml-2 text-xs flex-shrink-0"
 						onClick={(e) => {
 							e.preventDefault();

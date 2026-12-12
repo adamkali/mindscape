@@ -39,7 +39,7 @@ export default function BookmarkComponent(props: BookmarkComponentProps) {
 				rowRef = r;
 			}}
 			tabIndex={-1}
-			style={{ 'margin-left': `${props.indent * 2}rem` }}
+			style={{ 'margin-left': `calc(var(--indent-step) * ${props.indent})` }}
 			class={
 				isFocused()
 					? 'rounded-lg ring-2 ring-white/50 dark:bg-white/20 bg-black/10'
@@ -50,6 +50,7 @@ export default function BookmarkComponent(props: BookmarkComponentProps) {
 				bookmark={props.bookmark}
 				onDelete={(bookmarkId) => tree.deleteBookmark(bookmarkId)}
 				onEdit={props.editBookmark}
+				onMove={(bookmarkId) => tree.requestMove(bookmarkId)}
 			/>
 		</div>
 	);
