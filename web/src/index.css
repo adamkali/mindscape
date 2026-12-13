@@ -1,7 +1,10 @@
 @import "tailwindcss";
-@import "https://www.nerdfonts.com/assets/css/webfont.css"
 
 @custom-variant dark (&:is(.dark *));
+
+/* Tree nesting step: tighter on phones so deep folders stay on-screen. */
+:root { --indent-step: 1rem; }
+@media (min-width: 48rem) { :root { --indent-step: 2rem; } }
 
 :root {
 	--background: rgba(255, 255, 255, 0.2);

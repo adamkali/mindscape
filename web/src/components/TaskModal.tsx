@@ -144,7 +144,11 @@ export default function TaskModal(props: TaskModalProps) {
 		setDescription(props.task?.description || '');
 		const match = TASK_STATUSES.find((s) => s.id === props.task?.taskTypeId);
 		setTaskTypeId(match?.id || TASK_STATUSES[4].id);
-		setDueAt(props.task?.dueAt ? new Date(props.task.dueAt).toISOString().slice(0, 16) : '');
+		setDueAt(
+			props.task?.dueAt
+				? new Date(props.task.dueAt).toISOString().slice(0, 16)
+				: '',
+		);
 		props.onEdit();
 	};
 
@@ -158,7 +162,7 @@ export default function TaskModal(props: TaskModalProps) {
 				onKeyDown={(e) => e.key === 'Escape' && props.onClose()}
 			>
 				<div
-					class="bg-glass-bg-strong backdrop-blur-lg border-2 rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6"
+					class="bg-glass-bg-strong backdrop-blur-lg border-2 rounded-2xl shadow-2xl w-full max-w-md mx-2 sm:mx-4 max-h-[90%] overflow-y-auto p-4 sm:p-6"
 					style={{ 'border-color': statusColor() }}
 					role="document"
 				>
@@ -379,7 +383,10 @@ export default function TaskModal(props: TaskModalProps) {
 										class="inline-block w-2.5 h-2.5 rounded-full"
 										style={{ 'background-color': statusColor() }}
 									/>
-									{(props.task?.taskType?.name || 'Pending').replace('TaskStatus', '')}
+									{(props.task?.taskType?.name || 'Pending').replace(
+										'TaskStatus',
+										'',
+									)}
 								</div>
 							</div>
 

@@ -3,7 +3,7 @@ import type { ResponsesFolderData } from '@/api';
 import { useDraggableNode, useDropTarget } from '@/hooks/useDragNode';
 import type { DragNodePayload } from '@/utils/dragNode';
 import { Button, Card } from './atoms';
-import { AddBookmarkIcon, DeleteIcon } from './icons';
+import { AddBookmarkIcon, DeleteIcon, MoveIcon } from './icons';
 
 interface FolderCardProps
 	extends Omit<ComponentProps<'div'>, 'onDrop' | 'onSelect'> {
@@ -11,6 +11,7 @@ interface FolderCardProps
 	isSelected?: boolean;
 	onSelect?: (folderId: string) => void;
 	onDelete?: (folderId: string) => void;
+	onMove?: (folderId: string) => void;
 	onCreateBookmark?: (folderId: string) => void;
 	onDrop?: (payload: DragNodePayload) => void;
 }
@@ -27,7 +28,7 @@ export default function FolderCard(props: FolderCardProps) {
 
 	const cardClasses = () => {
 		let classes =
-			'w-64 hover:scale-105 active:scale-95 cursor-pointer transition-all duration-300';
+			'md:w-64 hover:scale-105 active:scale-95 cursor-pointer transition-all duration-300';
 
 		if (isDragOver()) {
 			classes += ' ring-2 ring-blue-400 bg-blue-100/20';
@@ -59,10 +60,30 @@ export default function FolderCard(props: FolderCardProps) {
 				</div>
 
 				<div class="flex items-center space-x-1 flex-shrink-0">
+					{props.onMove && (
+						<Button
+							variant="secondary"
+							icon
+							class="p-1 text-xs hidden max-md:inline-flex pointer-coarse:inline-flex"
+							aria-label="Move folder"
+							title="Move folder"
+							onClick={(e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								if (props.onMove && props.folder.id) {
+									props.onMove(props.folder.id);
+								}
+							}}
+						>
+							<MoveIcon />
+						</Button>
+					)}
 					{props.onCreateBookmark && (
 						<div class="relative group">
 							<Button
 								variant="secondary"
+								icon
+								aria-label="Create bookmark"
 								class="p-1 text-xs"
 								onClick={(e) => {
 									e.preventDefault();
@@ -83,6 +104,8 @@ export default function FolderCard(props: FolderCardProps) {
 						<div class="relative group">
 							<Button
 								variant="danger"
+								icon
+								aria-label="Delete folder"
 								class="p-1 text-xs"
 								onClick={(e) => {
 									e.preventDefault();

@@ -16,8 +16,10 @@ import CreateFolderComponent from '@/components/CreateFolderComponent';
 import EditBookmarkModal from '@/components/EditBookmarkModal';
 import FolderComponent from '@/components/FolderComponent';
 import { Header } from '@/components/Header';
-import { AddFolder, EditIcon, SaveIcon } from '@/components/icons';
+import { AddFolder, EditIcon, SaveIcon, SearchIcon } from '@/components/icons';
+import { MobileTabBar } from '@/components/MobileTabBar';
 import ModePill from '@/components/ModePill';
+import MoveToModal from '@/components/MoveToModal';
 import SearchOverlay from '@/components/SearchOverlay';
 import { FEATURES } from '@/config/features';
 import { useAuth } from '@/contexts/AuthContext';
@@ -197,7 +199,7 @@ const HomeInner = () => {
 
 	if (!auth.isAuthenticated() || !user) {
 		return (
-			<div class="h-screen flex items-center justify-center overflow-hidden">
+			<div class="h-dvh flex items-center justify-center overflow-hidden">
 				<div class="text-center">
 					<h2 class="text-2xl font-bold text-foreground mb-4">
 						Please sign in to continue
@@ -395,7 +397,7 @@ const HomeInner = () => {
 
 	return (
 		<main
-			class="h-screen overflow-hidden bg-background flex flex-col"
+			class="h-dvh overflow-hidden bg-background flex flex-col"
 			style={backgroundStyle()}
 			onClick={(e) => {
 				// Deselect node when clicking on background areas
@@ -416,8 +418,10 @@ const HomeInner = () => {
 			<div class="flex flex-1 min-h-0 flex-row">
 				<section
 					aria-label="Folder tree"
-					class={`treeview-container m-2 p-4 rounded-lg flex flex-col overflow-hidden bg-background backdrop-blur-lg border border-white/20 max-h-[calc(100vh-2rem)] shadow-2xl shadow-slate-900/30 dark:border-slate-700/50 dark:shadow-black/30 ${
-						homepageMode() === 'tree' ? 'flex-1' : 'min-w-80 max-w-80'
+					class={`treeview-container m-2 p-3 md:p-4 rounded-lg flex flex-col overflow-hidden bg-background backdrop-blur-lg border border-white/20 max-h-[calc(100dvh-2rem)] shadow-2xl shadow-slate-900/30 dark:border-slate-700/50 dark:shadow-black/30 ${
+						homepageMode() === 'tree'
+							? 'flex-1 min-w-0'
+							: 'max-md:hidden md:min-w-80 md:max-w-80'
 					} ${isDragOverRoot() ? 'ring-2 ring-blue-400 bg-blue-100/20' : ''}`}
 					onDragOver={handleRootDragOver}
 					onDragLeave={handleRootDragLeave}
@@ -428,11 +432,23 @@ const HomeInner = () => {
 							<Button
 								class="p-1 text-xs flex-shrink-0"
 								variant="secondary"
+								icon
+								aria-label="New folder"
 								onClick={() => {
 									openCreateFolder();
 								}}
 							>
 								<AddFolder />
+							</Button>
+
+							<Button
+								class="p-1 text-xs flex-shrink-0 md:hidden"
+								variant="secondary"
+								icon
+								aria-label="Search folders and bookmarks"
+								onClick={() => nav.openSearch('tree')}
+							>
+								<SearchIcon />
 							</Button>
 
 							<Show when={tree.focusedId()}>
@@ -458,6 +474,8 @@ const HomeInner = () => {
 								</Show>
 								<Button
 									variant="secondary"
+									icon
+									aria-label="Rename folder"
 									class="p-1 text-xs flex-shrink-0"
 									onClick={(e) => {
 										e.stopPropagation();
@@ -548,12 +566,15 @@ const HomeInner = () => {
 				</Show>
 			</div>
 
+			<MobileTabBar />
+
 			<EditBookmarkModal
 				isOpen={showEditBookmark()}
 				onClose={() => setShowEditBookmark(false)}
 				bookmark={editingBookmark()}
 			/>
 
+			<MoveToModal />
 			<ModePill />
 			<SearchOverlay />
 		</main>

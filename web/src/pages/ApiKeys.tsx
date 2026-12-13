@@ -1,7 +1,6 @@
 import { useNavigate } from '@solidjs/router';
 import { createEffect, createSignal, For, Show } from 'solid-js';
 import { ApiKeysApi, type ServicesApiKeyDTO } from '@/api';
-import { getAuthenticatedApiConfig } from '@/utils/apiConfig';
 import {
 	Button,
 	Card,
@@ -15,6 +14,7 @@ import { Header } from '@/components/Header';
 import { useAuth } from '@/contexts/AuthContext';
 import { ViewProvider } from '@/contexts/ViewContext';
 import { useBackgroundStyle } from '@/hooks/useBackground';
+import { getAuthenticatedApiConfig } from '@/utils/apiConfig';
 
 const ApiKeys = () => {
 	return (
@@ -175,12 +175,9 @@ const ApiKeysInner = () => {
 	}
 
 	return (
-		<div
-			class="h-screen overflow-hidden bg-background"
-			style={backgroundStyle()}
-		>
+		<div class="h-dvh overflow-hidden bg-background" style={backgroundStyle()}>
 			<Header />
-			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100vh-4rem)] pb-8">
+			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100dvh-4rem)] px-2 md:px-0 pb-8">
 				{/* Create API Key */}
 				<Card variant="glass">
 					<CardHeader

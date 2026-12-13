@@ -31,7 +31,7 @@ export default function FolderComponent(props: FolderComponentProps) {
 	const tree = useTree();
 
 	const [isFolderOpen, setIsFolderOpen] = createSignal(false);
-	const indentNowCN = () => `${indent * 2}rem`;
+	const indentNowCN = () => `calc(var(--indent-step) * ${indent})`;
 	const indentNext = () => indent + 1;
 
 	const [children, setChildren] = createSignal<ResponsesFolderData[]>(
@@ -120,6 +120,7 @@ export default function FolderComponent(props: FolderComponentProps) {
 						props.onFolderSelected?.(folder.name || '');
 					}}
 					onDelete={(folderId) => tree.deleteFolder(folderId)}
+					onMove={(folderId) => tree.requestMove(folderId)}
 					onCreateBookmark={(folderId) => {
 						tree.setFocus(folderId);
 						props.openCreateBookmark();

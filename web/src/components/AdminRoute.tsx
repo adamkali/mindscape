@@ -21,7 +21,7 @@ const AdminRoute: ParentComponent = (props) => {
 	// Show loading while initializing
 	if (auth.isInitializing()) {
 		return (
-			<div class="min-h-screen flex items-center justify-center bg-background">
+			<div class="min-h-dvh flex items-center justify-center bg-background">
 				<div class="text-center">
 					<div class="text-lg text-foreground">Loading...</div>
 				</div>

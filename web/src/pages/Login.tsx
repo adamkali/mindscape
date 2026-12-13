@@ -50,10 +50,10 @@ const Login = () => {
 
 	return (
 		<div
-			class="h-screen overflow-hidden flex items-center justify-center px-4"
+			class="min-h-dvh overflow-y-auto flex items-center justify-center px-4 py-6"
 			style={backgroundStyle()}
 		>
-			<div class="max-w-md w-full space-y-8 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-8 shadow-lg">
+			<div class="max-w-md w-full space-y-8 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-5 sm:p-8 shadow-lg">
 				<div class="text-center">
 					<h2 class="text-3xl font-bold text-white">Sign in to your account</h2>
 					<p class="mt-2 text-sm text-white/80">

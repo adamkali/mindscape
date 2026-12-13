@@ -32,7 +32,7 @@ export default function AgendaContainer() {
 
 	return (
 		<div
-			class="relative overflow-hidden bg-background backdrop-blur-lg border border-white/20 w-full flex flex-col flex-1 m-2 rounded-lg p-4 dark:border-slate-700/50 dark:shadow-black/30"
+			class="relative overflow-hidden bg-background backdrop-blur-lg border border-white/20 w-full flex flex-col flex-1 m-2 rounded-lg p-3 md:p-4 dark:border-slate-700/50 dark:shadow-black/30"
 			id="agenda-container"
 		>
 			<div class="mb-4 text-foreground flex justify-between items-center gap-4">
@@ -57,7 +57,7 @@ export default function AgendaContainer() {
 							d="M12 4v16m8-8H4"
 						/>
 					</svg>
-					New Task
+					<span class="hidden sm:inline">New Task</span>
 				</Button>
 			</div>
 

@@ -39,6 +39,10 @@ export interface TreeContextValue {
 		params: { name?: string; description?: string },
 	) => Promise<boolean>;
 	move: (sourceId: string, destId: string | null) => Promise<void>;
+	// Touch-friendly move: drag-and-drop has no touch equivalent, so a card can
+	// ask for a "Move to…" picker. `moveRequestId` is the node being moved.
+	moveRequestId: () => string | null;
+	requestMove: (id: string | null) => void;
 }
 
 const TreeContext = createContext<TreeContextValue>();
@@ -52,6 +56,7 @@ export const TreeProvider: ParentComponent = (props) => {
 	const [rootFolders, setRootFolders] = createSignal<ResponsesFolderData[]>([]);
 
 	const setFocus = (id: string) => setFocusedId(id);
+	const [moveRequestId, requestMove] = createSignal<string | null>(null);
 
 	const currentParentFolder = createMemo<string | null>(() => {
 		const id = focusedId();
@@ -279,6 +284,8 @@ export const TreeProvider: ParentComponent = (props) => {
 		updateBookmark,
 		updateFolder,
 		move,
+		moveRequestId,
+		requestMove,
 	};
 
 	return (

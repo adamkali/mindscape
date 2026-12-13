@@ -102,12 +102,9 @@ const HouseholdsInner = () => {
 	}
 
 	return (
-		<div
-			class="h-screen overflow-hidden bg-background"
-			style={backgroundStyle()}
-		>
+		<div class="h-dvh overflow-hidden bg-background" style={backgroundStyle()}>
 			<Header />
-			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100vh-4rem)] pb-8">
+			<div class="max-w-2xl mx-auto mt-4 space-y-4 overflow-y-auto max-h-[calc(100dvh-4rem)] px-2 md:px-0 pb-8">
 				{/* Pending Invites */}
 				<Show when={(household.invites() ?? []).length > 0}>
 					<Card variant="glass">
